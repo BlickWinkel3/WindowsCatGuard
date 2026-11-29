@@ -34,7 +34,6 @@ internal partial class GuardWindow : Window
         settings = options ?? UserSettings.Load();
         ui = new UiText(settings.Language);
         snapshot = hook.Snapshot;
-        Height = Math.Min(Height, Math.Max(MinHeight, SystemParameters.WorkArea.Height - 42));
         EnabledOption.IsChecked = settings.Enabled;
         WarnOption.IsChecked = settings.WarnOnly;
         StayOption.IsChecked = settings.StayLocked;
@@ -69,7 +68,6 @@ internal partial class GuardWindow : Window
     internal string VisibleStatus => StatusText.Text;
     internal string VisibleSettingsTitle => SettingsText.Text;
     internal (GuardState State, bool Enabled) ViewState => (snapshot.State, settings.Enabled);
-    internal double WindowWidth => Width;
 
     internal void SwitchLanguage(string language, bool save = true)
     {
@@ -85,25 +83,24 @@ internal partial class GuardWindow : Window
         TaglineText.Text = ui["Tagline"];
         VersionText.Text = ui["Version"];
         ProtectionText.Text = ui["Protection"];
-        MouseText.Text = ui["MouseAvailable"];
+        ToggleButton.ToolTip = ui["MouseAvailable"];
         TriggersLabel.Text = ui["Triggers"];
         HeldLabel.Text = ui["Held"];
         BlockedLabel.Text = ui["Blocked"];
         SettingsText.Text = ui["Settings"];
         AdvancedBox.Header = ui["MoreSettings"];
         EnabledOption.Content = ui["AutoGuard"];
-        EnabledHintText.Text = ui["AutoGuardHint"];
+        EnabledOption.ToolTip = ui["AutoGuardHint"];
         WarnOption.Content = ui["WarnOnly"];
-        WarnHintText.Text = ui["WarnOnlyHint"];
+        WarnOption.ToolTip = ui["WarnOnlyHint"];
         SensitivityText.Text = ui["Sensitivity"];
         LessText.Text = ui["LessSensitive"];
         MoreText.Text = ui["MoreSensitive"];
         StayOption.Content = ui["StayLocked"];
         SoundOption.Content = ui["Sound"];
         StartupOption.Content = ui["Startup"];
-        StartupHintText.Text = ui["StartupHint"];
-        TestText.Text = ui["TestHint"];
-        LimitText.Text = ui["LimitHint"];
+        StartupOption.ToolTip = ui["StartupHint"];
+        DiagnosticsBox.ToolTip = $"{ui["TestHint"]}\n{ui["LimitHint"]}";
         DiagnosticsBox.Header = ui["Diagnostics"];
         HideButton.Content = ui["Hide"];
         ExitButton.Content = ui["Exit"];

@@ -29,7 +29,7 @@ internal sealed class UiText
         ["MouseAvailable"] = ("随时切换锁定，鼠标始终可用", "Toggle anytime. Your mouse stays available."),
         ["Triggers"] = ("本次触发", "Triggers"),
         ["Held"] = ("当前按住", "Keys held"),
-        ["Blocked"] = ("已拦截事件", "Blocked events"),
+        ["Blocked"] = ("已拦截", "Blocked"),
         ["Settings"] = ("防护设置", "Protection settings"),
         ["MoreSettings"] = ("更多设置", "More settings"),
         ["AutoGuard"] = ("自动防护", "Automatic protection"),
@@ -42,7 +42,7 @@ internal sealed class UiText
         ["StayLocked"] = ("自动触发后保持锁定", "Keep automatic locks until I unlock"),
         ["Sound"] = ("锁定时播放提示音", "Play a sound when locking"),
         ["Startup"] = ("开机启动到托盘", "Start in the tray with Windows"),
-        ["StartupHint"] = ("每次启动的自动防护初始关闭", "Automatic protection starts off each launch"),
+        ["StartupHint"] = ("每次启动时默认开启自动防护", "Automatic protection starts on each launch"),
         ["TestHint"] = ("测试：开启自动防护，再同时按住 A、S、D、F。", "Try it: enable protection, then hold A, S, D and F together."),
         ["LimitHint"] = ("检测触发前，少量输入可能已进入应用。", "A few keystrokes may pass before detection triggers."),
         ["Diagnostics"] = ("输入状态", "Input status"),
@@ -68,6 +68,6 @@ internal sealed class UiText
         ["SessionChanged"] = ("会话或电源状态改变，防护已暂停，请手动重新启用。", "Session or power state changed. Turn protection on again when ready."),
         ["AlreadyRunning"] = ("WindowsCatGuard 已在运行，请查看任务栏托盘。", "WindowsCatGuard is already running. Look for it in the system tray."),
         ["LaunchFailed"] = ("无法启动防护，键盘未锁定。\n", "Protection could not start. Your keyboard is not locked.\n"),
-        ["Version"] = ("版本 0.3.0", "Version 0.3.0"),
+        ["Version"] = ("版本 0.3.1", "Version 0.3.1"),
     };
 }

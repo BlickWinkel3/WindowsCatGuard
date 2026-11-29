@@ -1,12 +1,14 @@
 using System.IO;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Microsoft.Win32;
 
 namespace CatGuard;
 
 internal sealed class UserSettings
 {
-    public bool Enabled { get; set; } // session only; always starts off
+    [JsonIgnore]
+    public bool Enabled { get; set; } = true; // Session only; starts on each launch.
     public int Sensitivity { get; set; } = 5;
     public bool WarnOnly { get; set; }
     public bool StayLocked { get; set; }
@@ -19,7 +21,6 @@ internal sealed class UserSettings
         try
         {
             var result = JsonSerializer.Deserialize<UserSettings>(File.ReadAllText(PathName)) ?? new();
-            result.Enabled = false;
             result.Sensitivity = Math.Clamp(result.Sensitivity, 1, 10);
             result.Language = result.Language == "en" ? "en" : "zh-CN";
             using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run");

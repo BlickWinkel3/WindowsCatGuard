@@ -2,12 +2,12 @@
 
 **English** · [中文说明](#中文说明)
 
-A compact Windows 10/11 x64 keyboard guard that pauses input when a cat steps on adjacent keys. Built with C#, .NET 10 and WPF. Version 0.3.0 has a switchable English/Chinese interface, a small single-column window and a paw icon. The app runs locally and stays in the system tray.
+A compact Windows 10/11 x64 keyboard guard that pauses input when a cat steps on adjacent keys. Built with C#, .NET 10 and WPF. The app runs locally, stays in the system tray and supports English and Chinese.
 
 ## Use
 
-1. Launch `WindowsCatGuard.exe`. Automatic protection starts **off** each time. The mouse remains available.
-2. Select **Lock keyboard** for a manual lock, or enable **Automatic protection** to detect adjacent key clusters, bursts and sustained holds.
+1. Launch `WindowsCatGuard.exe`. Automatic protection starts **on** each time. The mouse remains available.
+2. Select **Lock keyboard** for a manual lock. Use the **Automatic protection** switch to pause or resume automatic detection for the current session.
 3. Press **Ctrl+Alt+L** to toggle the lock globally. You can also unlock from the main window, floating hint or tray menu.
 4. An automatic lock ends after every key is released and 1 second of quiet, unless **Keep automatic locks until I unlock** is on. A manual lock always requires an explicit unlock.
 5. Lower sensitivity if ordinary typing causes false alarms, or use **Notify only** first. Closing the main window hides it in the tray; **Exit and restore input** quits.
@@ -47,12 +47,12 @@ MIT License. Keep `LICENSE`, `THIRD_PARTY_NOTICES.md` and `licenses/` with redis
 
 ## 中文说明
 
-WindowsCatGuard 是面向 Windows 10/11 x64 的防猫踩键盘工具，使用 C#、.NET 10 与 WPF 开发，常驻托盘。0.3.0 改为精简的单栏小窗口，保留中英切换，统一使用猫爪图标。程序本地运行。
+WindowsCatGuard 是面向 Windows 10/11 x64 的防猫踩键盘工具，使用 C#、.NET 10 与 WPF 开发。本地运行，常驻托盘，支持中英文切换。
 
 ### 使用
 
-1. 启动 `WindowsCatGuard.exe`。每次启动自动防护默认关闭，鼠标始终可用。
-2. 点击“立即锁定键盘”手动锁键，或开启“自动防护”，检测邻近多键、密集乱按和持续压键。
+1. 启动 `WindowsCatGuard.exe`。每次启动时默认开启自动防护，鼠标始终可用。
+2. 点击“立即锁定键盘”手动锁键。使用“自动防护”开关可暂停或恢复本次运行的自动检测。
 3. 按 **Ctrl+Alt+L** 全局切换锁定；也可以从主窗口、悬浮提示或托盘解锁。
 4. 自动触发后，全部按键松开并安静 1 秒会恢复；开启“自动触发后保持锁定”则需主动解锁。手动锁定始终要主动解除。
 5. 误触较多时降低灵敏度，或先用“仅提示”。关闭主窗口会收起到托盘；选择“退出并恢复输入”才会退出。
